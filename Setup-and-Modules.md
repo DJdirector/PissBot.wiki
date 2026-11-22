@@ -31,9 +31,9 @@ Each channel step has a **Skip this step** button. If the bot cannot post in the
 | [Moderation](Moderation) | `/warn` `/warnings` `/clearwarnings` `/timeout` `/untimeout` `/kick` `/ban` `/unban` `/purge` `/modlog` `/timeoutrole` | none (mod log via `/modlog`, timeout role via `/timeoutrole`) |
 | [Welcome and Autorole](Welcome-and-Autorole) | `/welcome` | set in the `/welcome` dashboard |
 | [Role Menus](Role-Menus) | `/rolemenu` | none |
+| [Misc](Misc) | `/say` `/bother` `/unbother` `/fakeban` | none |
 | [Casino](Casino) | `/casino` `/slots` `/roulette` `/blackjack` `/tokens` `/tokens_top` `/tokens_add` `/tokens_remove` `/tokens_set` | Casino channel, casino leaderboard, sign-up message |
  
 ## Servers that used an older version
  
 Servers that used the bot before modules existed start with **every module off**. Their feature commands disappear until an administrator runs `/setup` and enables them. Existing data (XP, YouTube channels, answers, custom commands) is untouched.
- 
