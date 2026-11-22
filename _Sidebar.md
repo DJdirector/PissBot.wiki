@@ -5,6 +5,7 @@
 - [Setup and Modules](Setup-and-Modules)
 - [Permissions](Permissions)
 - [Hosting Without Dependencies](Hosting-Without-Dependencies)
+
 **Modules**
  
 - [Levels and XP](Levels-and-XP)
@@ -16,6 +17,7 @@
 - [Role Menus](Role-Menus)
 - [Casino](Casino)
 - [Misc](Misc)
+
 **Reference**
  
 - [Template Syntax](Template-Syntax)
