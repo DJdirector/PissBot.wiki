@@ -7,6 +7,7 @@ PissBot is a modular Discord bot written in C++ (D++ and SQLite). Each server pi
 - [Getting Started](Getting-Started): create the Discord app, build, run, invite
 - [Setup and Modules](Setup-and-Modules): the `/setup` wizard and what each module does
 - [Permissions](Permissions): who can use what
+
 ## Modules
  
 | Module | What it does |
@@ -18,6 +19,7 @@ PissBot is a modular Discord bot written in C++ (D++ and SQLite). Each server pi
 | [Moderation](Moderation) | Warn, timeout, kick, ban, purge, mod log |
 | [Welcome and Autorole](Welcome-and-Autorole) | Greetings, goodbyes, role on join |
 | [Role Menus](Role-Menus) | Self-assign roles with buttons |
+| [Misc](Misc) | Anonymous messages, bothering people with reactions, fake bans |
 | [Casino](Casino) | Slots, roulette and blackjack with piss tokens, daily claims, live leaderboard |
  
 ## Reference
@@ -25,3 +27,4 @@ PissBot is a modular Discord bot written in C++ (D++ and SQLite). Each server pi
 - [Template Syntax](Template-Syntax): the `$(user)`, `$(choose a|b)` variable language
 - [Command Reference](Command-Reference): every slash command in one table
 - [Troubleshooting](Troubleshooting)
+- [Architecture and Development](Architecture): how the code is organised and how to add a module
