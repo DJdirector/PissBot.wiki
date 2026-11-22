@@ -77,6 +77,17 @@ All need the Moderation permission.
 | --- | --- | --- |
 | `/rolemenu title role1 [role2..role5]` | Role menus | Post a button menu for self-assigning roles |
  
+## Misc
+ 
+See [Misc](Misc). Administrators only until given to a role in `/permissions`.
+ 
+| Command | Description |
+| --- | --- |
+| `/say channel message [reply_to]` | Send a message as the bot, anonymously |
+| `/bother user emoji [minutes]` | React to everything a member sends |
+| `/unbother user` | Stop bothering a member |
+| `/fakeban user [reason]` | Announce a fake ban |
+ 
 ## Casino
  
 See [Casino](Casino) for how it works.
