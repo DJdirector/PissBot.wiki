@@ -8,14 +8,14 @@ The server owner decides which roles can use which parts of the bot with `/permi
 - For each feature below, you can allow any number of roles (up to 25).
 - A feature with **no roles assigned is administrators only**. Nothing is open to other roles until you assign some.
 - `/permissions` itself is administrators only, so the owner cannot lock themselves out.
-
+ 
 ## Using the dashboard
  
 1. Run `/permissions`. The message lists every feature and who can currently use it.
 2. Pick a feature from the dropdown.
 3. Select the roles that should have access. Your selection **replaces** the current list.
 4. Press **Administrators only** to reset a feature, or **Back** to return.
-
+ 
 ## Features
  
 | Feature | Commands it controls |
@@ -25,6 +25,7 @@ The server owner decides which roles can use which parts of the bot with `/permi
 | Level rewards | `/levelrole` `/levelrole_remove` |
 | Custom commands | `/command_add` `/command_remove` |
 | XP adjustments | `/add_xp` `/remove_xp` |
+| Sticky messages | `/sticky` |
 | Misc (pranks) | `/say` `/bother` `/unbother` `/fakeban` |
 | Token adjustments | `/tokens_add` `/tokens_remove` `/tokens_set` |
 | Answers (auto-replies) | `/answers` |
