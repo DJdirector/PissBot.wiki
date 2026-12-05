@@ -77,6 +77,16 @@ All need the Moderation permission.
 | --- | --- | --- |
 | `/rolemenu title role1 [role2..role5]` | Role menus | Post a button menu for self-assigning roles |
  
+## Sticky
+ 
+See [Sticky](Sticky). Administrators only until given to a role in `/permissions`.
+ 
+| Command | Description |
+| --- | --- |
+| `/sticky set message [channel] [embed] [title] [quiet_seconds] [max_messages]` | Create or replace a sticky |
+| `/sticky remove [channel]` | Remove a sticky |
+| `/sticky list` | List the server's stickies |
+ 
 ## Misc
  
 See [Misc](Misc). Administrators only until given to a role in `/permissions`.
