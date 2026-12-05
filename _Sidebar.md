@@ -17,6 +17,7 @@
 - [Role Menus](Role-Menus)
 - [Casino](Casino)
 - [Misc](Misc)
+- [Sticky](Sticky)
 
 **Reference**
  
