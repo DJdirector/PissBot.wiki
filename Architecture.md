@@ -13,6 +13,8 @@ For anyone changing the code or adding features.
 | `src/modules/welcome.cpp` | Welcome and autorole module |
 | `src/modules/roles.cpp` | Role menus module |
 | `src/modules/casino.cpp` | Casino module: commands, buttons, react-to-join sign-up, token commands, live leaderboard |
+| `src/modules/sticky.cpp` | Sticky module: /sticky, reposting, in-memory timing state |
+| `src/sticky.h`, `src/sticky.cpp` | When a sticky is due, and text helpers. No Discord dependency |
 | `src/modules/misc.cpp` | Misc module: /say, /bother, /unbother, /fakeban |
 | `src/misc.h`, `src/misc.cpp` | Emoji parsing and the fake ban texts. No Discord dependency |
 | `src/casino.h`, `src/casino.cpp` | Casino rules, payouts and cards. No Discord dependency |
@@ -33,6 +35,7 @@ The four original modules (levels, social, commands, answers) still have their h
 - `id()`, `name()`, `description()`: shown in `/setup`
 - `commands(app_id)`: the slash commands to register where the module is on
 - Optional handlers, each returning `true` if it consumed the event: `on_slash`, `on_select`, `on_button`, `on_form`, `on_message`, plus `on_member_join` and `on_member_leave`
+ 
 The registry (`all_modules()`) lists modules in the order shown in `/setup`.
  
 ### Lifecycle
@@ -41,6 +44,7 @@ The registry (`all_modules()`) lists modules in the order shown in `/setup`.
 2. `sync_guild_commands` registers the core commands plus the commands of each enabled module for that server. It runs after `/setup` changes and when the bot joins or starts in a server. At startup the old global commands are cleared.
 3. Events are offered to the enabled modules of the server where they happened. The first handler that returns `true` wins.
 4. Interactions no module handles fall through to the legacy handlers in `main.cpp`. Those are gated by the `kCommandModule` table, which maps each legacy command to its module.
+ 
 ### Event flow for messages
  
 `on_message` of enabled modules, then custom commands (`!name`), then answers, then chat XP.
@@ -48,6 +52,7 @@ The registry (`all_modules()`) lists modules in the order shown in `/setup`.
 ## Adding a module
  
 1. Create `src/modules/yourmodule.cpp`:
+ 
 ```cpp
 #include "module.h"
  
@@ -83,6 +88,7 @@ std::unique_ptr<Module> make_polls_module() {
 2. Declare `make_polls_module()` in `module.h` and add it to the list in `module.cpp`.
 3. Add a permission feature in the `kFeatures` table in `main.cpp` (key `polls`) so owners can grant it to roles.
 4. Run `cmake -S . -B build` and rebuild.
+ 
 Guidelines:
  
 - Return `false` for anything that is not yours. Every enabled module sees every interaction.
@@ -92,6 +98,7 @@ Guidelines:
 - Modal text inputs are added directly to the modal. D++ wraps each one in a Label itself, so do not wrap them in action rows. Read submitted values with `form_field(event, "custom_id")`.
 - Handlers run on D++ worker threads. Protect any shared in-memory state with your own mutex.
 - Discord limits: 100 slash commands per server, 25 options per command, descriptions up to 100 characters, required options before optional ones.
+ 
 ## Template engine
  
 `render_template(template, context)` expands `$(...)`. The `TemplateContext` carries the user, channel, server, query and optional `vars` that override built-ins (YouTube sets `channel`, `url`, `role`). `validate_template` rejects unknown names. See [Template Syntax](Template-Syntax) for behaviour and limits.
@@ -151,6 +158,7 @@ When you add a feature, add or extend a test in `tests/`. Put logic in a file wi
  
 1. **Unit tests**: builds and runs the `unit` tests. Fast.
 2. **Full build and tests**: builds the whole bot including D++ (with a compiler cache) and runs every test.
+ 
 ### Upgrading D++
  
 D++ is pinned to an exact commit in `CMakeLists.txt`. To upgrade, change the `GIT_TAG` hash, rebuild, run `ctest`, and try the dashboards and modals in a test server, since Discord-facing behaviour (components, modals) is the part most likely to change.
@@ -161,4 +169,4 @@ D++ is pinned to an exact commit in `CMakeLists.txt`. To upgrade, change the `GI
 - YouTube checking is polling every 5 minutes. There is no push.
 - Only YouTube is implemented for social posts.
 - One SQLite connection is shared across threads.
-- Handlers that talk to Discord (as opposed to the logic in `template.cpp`, `answers.cpp` and `database.cpp`) are not covered by automated tests. Try them in a test server
+- Handlers that talk to Discord (as opposed to the logic in `template.cpp`, `answers.cpp` and `database.cpp`) are not covered by automated tests. Try them in a test server.
